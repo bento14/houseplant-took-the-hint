@@ -72,6 +72,13 @@ def validate_entry(text: str) -> None:
         sys.exit("entry must be a single sentence on one line")
     if text.count(".") != 1 or not text.endswith("."):
         sys.exit("entry must be exactly one sentence ending in a full stop")
+    lowered = text.lower()
+    if "http" in lowered or "www." in lowered or "@" in text:
+        sys.exit("entry must carry no links or account names")
+    # Criterion 1 is a veto: the holiday absence and the death must both
+    # be explicit in the sentence itself, never left to implication.
+    if "holiday" not in lowered or "died" not in lowered:
+        sys.exit("entry must name the holiday and the death explicitly")
     text.encode("utf-8")
 
 
